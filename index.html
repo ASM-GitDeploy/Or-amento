@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle Orçamentário</title>
+    <style>
+        :root {
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-24);
+  overflow-y: auto;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+}
+
+.sidebar-header {
+  margin-bottom: var(--space-32);
+}
+
+.sidebar-header h1 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.sidebar-header p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.nav-menu {
+  list-style: none;
+}
+
+.nav-item {
+  margin-bottom: var(--space-8);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: var(--space-12);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-base);
+  transition: all var(--duration-fast) var(--ease-standard);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  background-color: var(--color-secondary);
+}
+
+.nav-link.active {
+  background-color: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  padding: var(--space-32);
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  margin-bottom: var(--space-32);
+}
+
+.page-header h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-8);
+}
+
+.page-header p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-24);
+  margin-bottom: var(--space-24);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-20);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  gap: var(--space-8);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.btn-sm {
+  padding: var(--space-6) var(--space-12);
+  font-size: var(--font-size-sm);
+}
+
+.form-group {
+  margin-bottom: var(--space-20);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.form-control {
+  width: 100%;
+  padding: var(--space-10) var(--space-12);
+  font-size: var(--font-size-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+select.form-control {
+  appearance: none;
+  background-image: var(--select-caret-light);
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  padding-right: var(--space-32);
+}
+
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: var(--select-caret-dark);
+  }
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  margin-bottom: var(--space-24);
+}
+
+.modal-header h3 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.modal-footer {
+  display: flex;
+  gap: var(--space-12);
+  justify-content: flex-end;
+  margin-top: var(--space-24);
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+}
+
+thead {
+  background-color: var(--color-bg-1);
+  border-bottom: 1px solid var(--color-border);
+}
+
+thead th {
+  padding: var(--space-12) var(--space-16);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--color-card-border-inner);
+  transition: background-color var(--duration-fast);
+}
+
+tbody tr:hover {
+  background-color: var(--color-bg-1);
+}
+
+tbody td {
+  padding: var(--space-12) var(--space-16);
+  font-size: var(--font-size-sm);
+}
+
+.subconta-row {
+  background-color: var(--color-bg-2);
+}
+
+.subconta-row td:first-child {
+  padding-left: var(--space-32);
+}
+
+.expandable-row {
+  cursor: pointer;
+}
+
+.expandable-row td:first-child::before {
+  content: '▶';
+  display: inline-block;
+  margin-right: var(--space-8);
+  transition: transform var(--duration-fast);
+  font-size: var(--font-size-xs);
+}
+
+.expandable-row.expanded td:first-child::before {
+  transform: rotate(90deg);
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.icon-btn {
+  padding: var(--space-6);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast);
+}
+
+.icon-btn:hover {
+  color: var(--color-primary);
+}
+
+.filters-bar {
+  display: flex;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-24);
+  align-items: flex-end;
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.toast {
+  position: fixed;
+  bottom: var(--space-24);
+  right: var(--space-24);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-16) var(--space-20);
+  box-shadow: var(--shadow-lg);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  gap: var(--space-12);
+  max-width: 400px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.toast.active {
+  display: flex;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.toast.success {
+  border-left: 4px solid var(--color-success);
+}
+
+.toast.error {
+  border-left: 4px solid var(--color-error);
+}
+
+.loading {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3000;
+}
+
+.loading.active {
+  display: block;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--color-secondary);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-20);
+}
+
+.image-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-20);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-base);
+  cursor: pointer;
+  transition: border-color var(--duration-fast);
+}
+
+.image-upload:hover {
+  border-color: var(--color-primary);
+}
+
+.image-preview {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: var(--radius-base);
+  cursor: pointer;
+}
+
+.benefits-list {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+.benefit-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: var(--space-12);
+  align-items: center;
+  padding: var(--space-12);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+.benefit-item:last-child {
+  border-bottom: none;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-16);
+  background-color: var(--color-bg-1);
+  border-radius: var(--radius-base);
+  margin-top: var(--space-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-content {
+  display: none;
+  position: absolute;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-12);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  min-width: 200px;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: var(--space-8);
+}
+
+.tooltip:hover .tooltip-content {
+  display: block;
+}
+
+.input-group {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.input-group .form-control {
+  flex: 1;
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-32);
+  color: var(--color-text-secondary);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: var(--space-16);
+}
+
+.badge {
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.badge-success {
+  background-color: rgba(var(--color-success-rgb), 0.15);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background-color: rgba(var(--color-warning-rgb), 0.15);
+  color: var(--color-warning);
+}
+
+.badge-error {
+  background-color: rgba(var(--color-error-rgb), 0.15);
+  color: var(--color-error);
+}
+
+.flex-space-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-24 {
+  margin-top: var(--space-24);
+}
+
+.mb-8 {
+  margin-bottom: var(--space-8);
+}
+
+.hidden {
+  display: none;
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>SCO</h1>
+                <p>Sistema de Controle Orçamentário</p>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-page="orcamento">📊 Orçamento</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="funcionarios">👥 Religiosos &amp; Funcionários</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="resumo-orcamento">📈 Resumo Orçamento</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="resumo-voto">🗳️ Resumo para Voto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="cadastro-funcionario">👤 Cadastro Funcionário</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="funcoes">💼 Funções</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="conta-contabil">🔢 Conta Contábil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="centro-custo">🏢 Centro de Custo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="verbas">💰 Verbas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="parametros">⚙️ Parâmetros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-page="importar-exportar">📤 Importar/Exportar</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Página Orçamento -->
+            <div id="page-orcamento" class="page active">
+                <div class="page-header">
+                    <h2>Orçamento</h2>
+                    <p>Gerencie o orçamento por centro de custo e conta contábil</p>
+                </div>
+
+                <div class="card">
+                    <div class="flex-space-between mb-8">
+                        <button class="btn btn-primary" onclick="openFilterModal()">🔍 Filtros</button>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary" onclick="addContaManual()">➕ Adicionar Conta</button>
+                            <button class="btn btn-secondary" onclick="exportPDF('orcamento')">📄 Exportar PDF</button>
+                            <button class="btn btn-primary" onclick="saveOrcamento()">💾 Salvar</button>
+                        </div>
+                    </div>
+
+                    <div id="filter-summary" class="mb-8" style="color: var(--color-text-secondary); font-size: var(--font-size-sm);"></div>
+
+                    <div class="table-container">
+                        <table id="orcamento-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome da Conta</th>
+                                    <th>Valor Orçado Mensal</th>
+                                    <th>Realizado Ano</th>
+                                    <th>Orçado Ano</th>
+                                    <th>Variação %</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orcamento-tbody">
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        <div class="empty-state-icon">📋</div>
+                                        <p>Selecione os filtros para visualizar as contas</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Funcionários -->
+            <div id="page-funcionarios" class="page">
+                <div class="page-header">
+                    <h2>Religiosos e Funcionários</h2>
+                    <p>Visualize e gerencie os colaboradores</p>
+                </div>
+
+                <div class="card">
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <label class="form-label">Entidade</label>
+                            <select class="form-control" id="func-filter-entidade">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Centro de Custo</label>
+                            <select class="form-control" id="func-filter-centro">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <button class="btn btn-primary" onclick="loadFuncionarios()">Filtrar</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-space-between mb-8">
+                        <button class="btn btn-secondary" onclick="exportPDF('funcionarios')">📄 Exportar PDF</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome Completo</th>
+                                    <th>Função</th>
+                                    <th>Entidade</th>
+                                    <th>Centro de Custo</th>
+                                    <th>Vínculo</th>
+                                    <th>Valor Mensal</th>
+                                    <th>Valor Anual</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="funcionarios-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Resumo Orçamento -->
+            <div id="page-resumo-orcamento" class="page">
+                <div class="page-header">
+                    <h2>Resumo Orçamento</h2>
+                    <p>Análise consolidada dos últimos anos e projeções</p>
+                </div>
+
+                <div class="card">
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <label class="form-label">Entidade</label>
+                            <select class="form-control" id="resumo-filter-entidade">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Centro de Custo</label>
+                            <select class="form-control" id="resumo-filter-centro">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Ano</label>
+                            <select class="form-control" id="resumo-filter-ano">
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Mês Base Projeção</label>
+                            <select class="form-control" id="resumo-filter-mes">
+                                <option value="1">Janeiro</option>
+                                <option value="2">Fevereiro</option>
+                                <option value="3">Março</option>
+                                <option value="4">Abril</option>
+                                <option value="5">Maio</option>
+                                <option value="6">Junho</option>
+                                <option value="7">Julho</option>
+                                <option value="8">Agosto</option>
+                                <option value="9">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <button class="btn btn-primary" onclick="loadResumoOrcamento()">Filtrar</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-space-between mb-8">
+                        <button class="btn btn-secondary" onclick="exportPDF('resumo-orcamento')">📄 Exportar PDF</button>
+                        <button class="btn btn-primary" onclick="saveResumoOrcamento()">💾 Salvar</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Conta</th>
+                                    <th id="ano-2-header">Ano -2</th>
+                                    <th id="ano-1-header">Ano -1</th>
+                                    <th id="ano-atual-header">Orçado Ano</th>
+                                    <th id="projecao-header">Projeção Ano</th>
+                                    <th id="prox-ano-header">Próximo Ano</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resumo-orcamento-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Resumo para Voto -->
+            <div id="page-resumo-voto" class="page">
+                <div class="page-header">
+                    <h2>Resumo para Voto</h2>
+                    <p>Contas totalizadoras com comparativo e projeções</p>
+                </div>
+
+                <div class="card">
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <label class="form-label">Ano Base</label>
+                            <select class="form-control" id="voto-filter-ano">
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Mês Base Projeção</label>
+                            <select class="form-control" id="voto-filter-mes">
+                                <option value="1">Janeiro</option>
+                                <option value="2">Fevereiro</option>
+                                <option value="3">Março</option>
+                                <option value="4">Abril</option>
+                                <option value="5">Maio</option>
+                                <option value="6">Junho</option>
+                                <option value="7">Julho</option>
+                                <option value="8">Agosto</option>
+                                <option value="9">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <button class="btn btn-primary" onclick="loadResumoVoto()">Filtrar</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Conta Totalizadora</th>
+                                    <th>Projeção Ano Atual</th>
+                                    <th>Orçado Próximo Ano</th>
+                                    <th>Variação %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resumo-voto-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Cadastro Funcionário -->
+            <div id="page-cadastro-funcionario" class="page">
+                <div class="page-header">
+                    <h2>Cadastro de Funcionário</h2>
+                    <p>Adicionar ou editar informações do colaborador</p>
+                </div>
+
+                <div class="card">
+                    <form id="form-funcionario">
+                        <div class="form-group">
+                            <label class="form-label">Foto do Funcionário</label>
+                            <div class="image-upload" onclick="document.getElementById('img-upload').click()">
+                                <img id="funcionario-preview" class="image-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Crect fill='%23e0e0e0' width='150' height='150'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%23999'%3ESem foto%3C/text%3E%3C/svg%3E" alt="Preview">
+                                <input type="file" id="img-upload" accept="image/*" style="display: none;" onchange="previewImage(event)">
+                                <p style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">Clique para fazer upload</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nome Completo *</label>
+                                <input type="text" class="form-control" id="func-nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Código *</label>
+                                <input type="text" class="form-control" id="func-codigo" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Entidade *</label>
+                                <select class="form-control" id="func-entidade" required>
+                                    <option value="">Selecione</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Centro de Custo *</label>
+                                <select class="form-control" id="func-centro-custo" required>
+                                    <option value="">Selecione</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subconta AASI</label>
+                                <input type="text" class="form-control" id="func-subconta">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Função *</label>
+                                <select class="form-control" id="func-funcao" required onchange="importBeneficiosFuncao()">
+                                    <option value="">Selecione</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Vínculo *</label>
+                                <select class="form-control" id="func-vinculo" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Religioso">Religioso</option>
+                                    <option value="Funcionário">Funcionário</option>
+                                    <option value="Obreiro">Obreiro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">FPE (%)</label>
+                                <input type="number" step="0.01" class="form-control" id="func-fpe">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">KM</label>
+                                <input type="number" step="0.01" class="form-control" id="func-km">
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: var(--space-32); margin-bottom: var(--space-16);">Benefícios e Proventos</h3>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="importBeneficiosFuncao()">📥 Importar da Função</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="addBeneficioFuncionario()">➕ Adicionar Benefício</button>
+
+                        <div class="benefits-list" id="beneficios-funcionario-list">
+                            <div class="empty-state">
+                                <p>Nenhum benefício adicionado</p>
+                            </div>
+                        </div>
+
+                        <div class="total-row">
+                            <span>Total Mensal:</span>
+                            <span id="func-total-mensal">R$ 0,00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Total Anual:</span>
+                            <span id="func-total-anual">R$ 0,00</span>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" onclick="copiarFuncionario()">📋 Copiar de Outro</button>
+                            <button type="submit" class="btn btn-primary">💾 Salvar Funcionário</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Página Funções -->
+            <div id="page-funcoes" class="page">
+                <div class="page-header">
+                    <h2>Cadastro de Funções</h2>
+                    <p>Configure funções e seus benefícios padrão</p>
+                </div>
+
+                <div class="card">
+                    <form id="form-funcao">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nome da Função *</label>
+                                <input type="text" class="form-control" id="funcao-nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Entidade *</label>
+                                <select class="form-control" id="funcao-entidade" required>
+                                    <option value="">Selecione</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Centro de Custo *</label>
+                                <select class="form-control" id="funcao-centro-custo" required>
+                                    <option value="">Selecione</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: var(--space-24); margin-bottom: var(--space-16);">Headcount - Benefícios com Teto</h3>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="addBeneficioFuncao()">➕ Adicionar Benefício</button>
+
+                        <div class="benefits-list" id="beneficios-funcao-list">
+                            <div class="empty-state">
+                                <p>Nenhum benefício adicionado</p>
+                            </div>
+                        </div>
+
+                        <div class="total-row">
+                            <span>Total Mensal:</span>
+                            <span id="funcao-total-mensal">R$ 0,00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Total Anual:</span>
+                            <span id="funcao-total-anual">R$ 0,00</span>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">💾 Salvar Função</button>
+                        </div>
+                    </form>
+
+                    <h3 style="margin-top: var(--space-32); margin-bottom: var(--space-16);">Funções Cadastradas</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Entidade</th>
+                                    <th>Centro de Custo</th>
+                                    <th>Total Mensal</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="funcoes-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Conta Contábil -->
+            <div id="page-conta-contabil" class="page">
+                <div class="page-header">
+                    <h2>Cadastro de Contas Contábeis</h2>
+                    <p>Gerencie o plano de contas</p>
+                </div>
+
+                <div class="card">
+                    <form id="form-conta">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nome da Conta *</label>
+                                <input type="text" class="form-control" id="conta-nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Código *</label>
+                                <input type="text" class="form-control" id="conta-codigo" required placeholder="ex: 4121025">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Conta Centralizadora</label>
+                                <input type="text" class="form-control" id="conta-centralizadora" placeholder="ex: 4120000">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ajuste % (Percentual)</label>
+                                <input type="number" step="0.01" class="form-control" id="conta-ajuste">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="conta-reajuste-ipca">
+                                    <label for="conta-reajuste-ipca">Reajuste IPCA</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="conta-aceita-subconta">
+                                    <label for="conta-aceita-subconta">Aceita Subconta</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="conta-totalizadora-voto">
+                                    <label for="conta-totalizadora-voto">Conta Totalizadora Voto</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">💾 Salvar Conta</button>
+                        </div>
+                    </form>
+
+                    <h3 style="margin-top: var(--space-32); margin-bottom: var(--space-16);">Contas Cadastradas</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Centralizadora</th>
+                                    <th>IPCA</th>
+                                    <th>Subconta</th>
+                                    <th>Voto</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contas-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Centro de Custo -->
+            <div id="page-centro-custo" class="page">
+                <div class="page-header">
+                    <h2>Cadastro de Centros de Custo</h2>
+                    <p>Organize os centros de custo da organização</p>
+                </div>
+
+                <div class="card">
+                    <form id="form-centro">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nome do Centro de Custo *</label>
+                                <input type="text" class="form-control" id="centro-nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Código *</label>
+                                <input type="text" class="form-control" id="centro-codigo" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Responsável</label>
+                                <input type="text" class="form-control" id="centro-responsavel">
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">💾 Salvar Centro de Custo</button>
+                        </div>
+                    </form>
+
+                    <h3 style="margin-top: var(--space-32); margin-bottom: var(--space-16);">Centros Cadastrados</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Responsável</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="centros-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Verbas -->
+            <div id="page-verbas" class="page">
+                <div class="page-header">
+                    <h2>Cadastro de Verbas APS</h2>
+                    <p>Configure verbas de proventos e descontos</p>
+                </div>
+
+                <div class="card">
+                    <form id="form-verba">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nome da Verba *</label>
+                                <input type="text" class="form-control" id="verba-nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Código *</label>
+                                <input type="text" class="form-control" id="verba-codigo" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tipo de Cálculo *</label>
+                                <select class="form-control" id="verba-tipo-calculo" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Percentual sobre Base">Percentual sobre Base</option>
+                                    <option value="Valor Fixo">Valor Fixo</option>
+                                    <option value="Percentual sobre FPE">Percentual sobre FPE</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Percentual (%)</label>
+                                <input type="number" step="0.01" class="form-control" id="verba-percentual">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Valor (R$)</label>
+                                <input type="number" step="0.01" class="form-control" id="verba-valor">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Conta Contábil AASI</label>
+                                <input type="text" class="form-control" id="verba-conta-aasi">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subconta AASI</label>
+                                <input type="text" class="form-control" id="verba-subconta-aasi">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="verba-base-salarial">
+                                    <label for="verba-base-salarial">Faz parte da Base Salarial</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="verba-deducao">
+                                    <label for="verba-deducao">Dedução (valor negativo)</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="verba-possui-teto">
+                                    <label for="verba-possui-teto">Verba possui Teto</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="verba-usa-codigo-funcionario" onchange="toggleSubcontaAASI()">
+                                    <label for="verba-usa-codigo-funcionario">Usa código do funcionário como subconta</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">💾 Salvar Verba</button>
+                        </div>
+                    </form>
+
+                    <h3 style="margin-top: var(--space-32); margin-bottom: var(--space-16);">Verbas Cadastradas</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Tipo Cálculo</th>
+                                    <th>Base Salarial</th>
+                                    <th>Dedução</th>
+                                    <th>Possui Teto</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="verbas-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página Parâmetros -->
+            <div id="page-parametros" class="page">
+                <div class="page-header">
+                    <h2>Parâmetros do Sistema</h2>
+                    <p>Configure valores globais e índices</p>
+                </div>
+
+                <div class="card">
+                    <form id="form-parametros">
+                        <h3 style="margin-bottom: var(--space-16);">Valores Globais</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Valor FPE (R$)</label>
+                                <input type="number" step="0.01" class="form-control" id="param-fpe">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Valor KM (R$)</label>
+                                <input type="number" step="0.01" class="form-control" id="param-km">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">IPCA (%)</label>
+                                <input type="number" step="0.01" class="form-control" id="param-ipca">
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">💾 Salvar Parâmetros</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Página Importar/Exportar -->
+            <div id="page-importar-exportar" class="page">
+                <div class="page-header">
+                    <h2>Importar e Exportar Dados</h2>
+                    <p>Gerencie dados históricos e relatórios</p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: var(--space-16);">Importar Dados Históricos</h3>
+                    <p style="color: var(--color-text-secondary); margin-bottom: var(--space-16);">Importe planilhas Excel com dados de anos anteriores para análises e projeções</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Selecionar Arquivo Excel</label>
+                        <input type="file" class="form-control" id="import-file" accept=".xlsx,.xls">
+                    </div>
+                    <button class="btn btn-primary" onclick="importarDados()">📥 Importar</button>
+                </div>
+
+                <div class="card mt-24">
+                    <h3 style="margin-bottom: var(--space-16);">Exportar Relatórios</h3>
+                    <p style="color: var(--color-text-secondary); margin-bottom: var(--space-16);">Exporte relatórios de saldos das contas contábeis</p>
+                    
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <label class="form-label">Período Inicial</label>
+                            <input type="date" class="form-control" id="export-data-inicio">
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Período Final</label>
+                            <input type="date" class="form-control" id="export-data-fim">
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Entidade</label>
+                            <select class="form-control" id="export-entidade">
+                                <option value="">Todas</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Centro de Custo</label>
+                            <select class="form-control" id="export-centro">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="exportarRelatorio('pdf')">📄 Exportar PDF</button>
+                        <button class="btn btn-secondary" onclick="exportarRelatorio('excel')">📊 Exportar Excel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Filtros -->
+    <div id="filter-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Filtros de Orçamento</h3>
+            </div>
+            <form id="filter-form">
+                <div class="form-group">
+                    <label class="form-label">Entidade *</label>
+                    <select class="form-control" id="filter-entidade" required>
+                        <option value="">Selecione uma entidade</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Centro de Custo *</label>
+                    <select class="form-control" id="filter-centro-custo" required>
+                        <option value="">Selecione um centro de custo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ano *</label>
+                    <select class="form-control" id="filter-ano" required>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeFilterModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Aplicar Filtros</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // Estado global da aplicação
+        const appState = {
+            currentFilters: {
+                entidade: null,
+                centroCusto: null,
+                ano: null
+            },
+            orcamentoData: [],
+            funcionariosData: [],
+            contasData: [],
+            centrosData: [],
+            entidadesData: [],
+            verbasData: [],
+            funcoesData: []
+        };
+
+        // Dados de exemplo iniciais
+        const mockData = {
+            entidades: [
+                { id: 1, nome: 'Associação Sul-Mato-Grossense', codigo: '145111' },
+                { id: 2, nome: 'União Central Brasileira', codigo: '145001' }
+            ],
+            centrosCusto: [
+                { id: 1, nome: 'Contabilidade', codigo: '39101', responsavel: 'João Silva', entidade_id: 1 },
+                { id: 2, nome: 'Tesouraria', codigo: '39102', responsavel: 'Maria Santos', entidade_id: 1 }
+            ],
+            contas: [
+                { id: 1, nome: 'Salários', codigo: '4121025', conta_centralizadora: '4120000', reajuste_ipca: true, aceita_subconta: true, conta_totalizadora_voto: true },
+                { id: 2, nome: 'Encargos Sociais', codigo: '4121030', conta_centralizadora: '4120000', reajuste_ipca: false, aceita_subconta: false, conta_totalizadora_voto: false }
+            ],
+            verbas: [
+                { id: 1, nome: 'Salário Base', codigo: 'V001', tipo_calculo: 'Valor Fixo', percentual: 0, valor: 0, base_salarial: true, deducao: false, possui_teto: true, usa_codigo_funcionario_subconta: false },
+                { id: 2, nome: 'INSS', codigo: 'V002', tipo_calculo: 'Percentual sobre Base', percentual: 11, valor: 0, base_salarial: false, deducao: true, possui_teto: false, usa_codigo_funcionario_subconta: false }
+            ]
+        };
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupNavigation();
+            setupYearSelectors();
+            loadInitialData();
+        });
+
+        function initializeApp() {
+            console.log('Sistema de Controle Orçamentário inicializado');
+        }
+
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageName = this.getAttribute('data-page');
+                    navigateToPage(pageName);
+                });
+            });
+        }
+
+        function navigateToPage(pageName) {
+            // Remover classe active de todos os links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Adicionar classe active ao link clicado
+            document.querySelector(`[data-page="${pageName}"]`).classList.add('active');
+            
+            // Esconder todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar página selecionada
+            const targetPage = document.getElementById(`page-${pageName}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                
+                // Carregar dados específicos da página se necessário
+                loadPageData(pageName);
+            }
+        }
+
+        function loadPageData(pageName) {
+            switch(pageName) {
+                case 'funcionarios':
+                    loadFuncionarios();
+                    break;
+                case 'funcoes':
+                    loadFuncoes();
+                    break;
+                case 'conta-contabil':
+                    loadContas();
+                    break;
+                case 'centro-custo':
+                    loadCentros();
+                    break;
+                case 'verbas':
+                    loadVerbas();
+                    break;
+            }
+        }
+
+        function setupYearSelectors() {
+            const currentYear = new Date().getFullYear();
+            const yearSelectors = ['filter-ano', 'resumo-filter-ano', 'voto-filter-ano'];
+            
+            yearSelectors.forEach(selectorId => {
+                const select = document.getElementById(selectorId);
+                if (select) {
+                    select.innerHTML = '';
+                    for (let year = currentYear - 2; year <= currentYear + 2; year++) {
+                        const option = document.createElement('option');
+                        option.value = year;
+                        option.textContent = year;
+                        if (year === currentYear) option.selected = true;
+                        select.appendChild(option);
+                    }
+                }
+            });
+
+            // Setar mês atual nos seletores de mês
+            const currentMonth = new Date().getMonth() + 1;
+            const monthSelectors = document.querySelectorAll('#resumo-filter-mes, #voto-filter-mes');
+            monthSelectors.forEach(select => {
+                if (select) {
+                    select.value = currentMonth;
+                }
+            });
+        }
+
+        function loadInitialData() {
+            // Carregar dados mockados inicialmente
+            appState.entidadesData = mockData.entidades;
+            appState.centrosData = mockData.centrosCusto;
+            appState.contasData = mockData.contas;
+            appState.verbasData = mockData.verbas;
+            
+            // Popular selects
+            populateEntidadeSelects();
+            populateCentroSelects();
+            populateVerbaSelects();
+            
+            // Carregar listas
+            loadContas();
+            loadCentros();
+            loadVerbas();
+        }
+
+        function populateEntidadeSelects() {
+            const selects = [
+                'filter-entidade',
+                'func-filter-entidade',
+                'resumo-filter-entidade',
+                'func-entidade',
+                'funcao-entidade',
+                'export-entidade'
+            ];
+            
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (select) {
+                    const currentValue = select.value;
+                    const hasAllOption = select.querySelector('option[value=""]');
+                    select.innerHTML = hasAllOption ? '<option value="">Todas</option>' : '<option value="">Selecione</option>';
+                    
+                    appState.entidadesData.forEach(entidade => {
+                        const option = document.createElement('option');
+                        option.value = entidade.id;
+                        option.textContent = `${entidade.codigo} - ${entidade.nome}`;
+                        select.appendChild(option);
+                    });
+                    
+                    if (currentValue) select.value = currentValue;
+                }
+            });
+        }
+
+        function populateCentroSelects() {
+            const selects = [
+                'filter-centro-custo',
+                'func-filter-centro',
+                'resumo-filter-centro',
+                'func-centro-custo',
+                'funcao-centro-custo',
+                'export-centro'
+            ];
+            
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (select) {
+                    const currentValue = select.value;
+                    const hasAllOption = select.querySelector('option[value=""]');
+                    select.innerHTML = hasAllOption ? '<option value="">Todos</option>' : '<option value="">Selecione</option>';
+                    
+                    appState.centrosData.forEach(centro => {
+                        const option = document.createElement('option');
+                        option.value = centro.id;
+                        option.textContent = `${centro.codigo} - ${centro.nome}`;
+                        select.appendChild(option);
+                    });
+                    
+                    if (currentValue) select.value = currentValue;
+                }
+            });
+        }
+
+        function populateVerbaSelects() {
+            const selects = document.querySelectorAll('.verba-select');
+            selects.forEach(select => {
+                select.innerHTML = '<option value="">Selecione uma verba</option>';
+                appState.verbasData.forEach(verba => {
+                    const option = document.createElement('option');
+                    option.value = verba.id;
+                    option.textContent = `${verba.codigo} - ${verba.nome}`;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        function populateFuncaoSelects() {
+            const select = document.getElementById('func-funcao');
+            if (select) {
+                select.innerHTML = '<option value="">Selecione</option>';
+                appState.funcoesData.forEach(funcao => {
+                    const option = document.createElement('option');
+                    option.value = funcao.id;
+                    option.textContent = funcao.nome;
+                    select.appendChild(option);
+                });
+            }
+        }
+
+        // Modal de Filtros
+        function openFilterModal() {
+            populateEntidadeSelects();
+            populateCentroSelects();
+            document.getElementById('filter-modal').classList.add('active');
+        }
+
+        function closeFilterModal() {
+            document.getElementById('filter-modal').classList.remove('active');
+        }
+
+        document.getElementById('filter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            applyFilters();
+        });
+
+        function applyFilters() {
+            const entidadeId = document.getElementById('filter-entidade').value;
+            const centroCustoId = document.getElementById('filter-centro-custo').value;
+            const ano = document.getElementById('filter-ano').value;
+            
+            if (!entidadeId || !centroCustoId || !ano) {
+                showToast('Por favor, selecione todos os filtros obrigatórios', 'error');
+                return;
+            }
+            
+            appState.currentFilters = {
+                entidade: parseInt(entidadeId),
+                centroCusto: parseInt(centroCustoId),
+                ano: parseInt(ano)
+            };
+            
+            updateFilterSummary();
+            loadOrcamentoData();
+            closeFilterModal();
+        }
+
+        function updateFilterSummary() {
+            const entidade = appState.entidadesData.find(e => e.id === appState.currentFilters.entidade);
+            const centro = appState.centrosData.find(c => c.id === appState.currentFilters.centroCusto);
+            const ano = appState.currentFilters.ano;
+            
+            const summary = document.getElementById('filter-summary');
+            if (entidade && centro && ano) {
+                summary.innerHTML = `<strong>Filtros aplicados:</strong> ${entidade.codigo} - ${entidade.nome} | ${centro.codigo} - ${centro.nome} | Ano: ${ano}`;
+            }
+        }
+
+        function loadOrcamentoData() {
+            showLoading();
+            
+            // Simular carregamento de dados
+            setTimeout(() => {
+                // Dados mockados de exemplo
+                const mockOrcamento = [
+                    {
+                        id: 1,
+                        codigo: '4121025',
+                        nome: 'Salários',
+                        valor_orcado_ano: 240000,
+                        valor_realizado: 200000,
+                        aceita_subconta: true,
+                        subcontas: [
+                            { id: 101, nome: 'Salário Administrativo', valor_orcado_ano: 120000, valor_realizado: 100000 },
+                            { id: 102, nome: 'Salário Operacional', valor_orcado_ano: 120000, valor_realizado: 100000 }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        codigo: '4121030',
+                        nome: 'Encargos Sociais',
+                        valor_orcado_ano: 72000,
+                        valor_realizado: 60000,
+                        aceita_subconta: false,
+                        subcontas: []
+                    }
+                ];
+                
+                appState.orcamentoData = mockOrcamento;
+                renderOrcamentoTable();
+                hideLoading();
+                showToast('Dados carregados com sucesso', 'success');
+            }, 500);
+        }
+
+        function renderOrcamentoTable() {
+            const tbody = document.getElementById('orcamento-tbody');
+            tbody.innerHTML = '';
+            
+            if (appState.orcamentoData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><div class="empty-state-icon">📋</div><p>Nenhum registro encontrado</p></td></tr>';
+                return;
+            }
+            
+            appState.orcamentoData.forEach(conta => {
+                const row = document.createElement('tr');
+                row.className = conta.aceita_subconta ? 'expandable-row' : '';
+                row.dataset.contaId = conta.id;
+                
+                const valorMensal = (conta.valor_orcado_ano / 12).toFixed(2);
+                
+                row.innerHTML = `
+                    <td>${conta.codigo}</td>
+                    <td>${conta.nome}</td>
+                    <td class="text-right">R$ ${formatMoney(valorMensal)}</td>
+                    <td class="text-right">R$ ${formatMoney(conta.valor_realizado)}</td>
+                    <td class="text-right">
+                        <input type="number" step="0.01" value="${conta.valor_orcado_ano}" 
+                               class="form-control" style="width: 150px; display: inline-block;"
+                               data-conta-id="${conta.id}" data-field="valor_orcado">
+                    </td>
+                    <td class="text-right">
+                        <input type="number" step="0.01" placeholder="%" 
+                               class="form-control" style="width: 100px; display: inline-block;"
+                               data-conta-id="${conta.id}" data-field="variacao">
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="editConta(${conta.id})">✏️</button>
+                    </td>
+                `;
+                
+                if (conta.aceita_subconta) {
+                    row.addEventListener('click', function(e) {
+                        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') {
+                            toggleSubcontas(conta.id);
+                        }
+                    });
+                }
+                
+                tbody.appendChild(row);
+                
+                // Adicionar subcontas se existirem
+                if (conta.subcontas && conta.subcontas.length > 0) {
+                    conta.subcontas.forEach(subconta => {
+                        const subRow = document.createElement('tr');
+                        subRow.className = 'subconta-row hidden';
+                        subRow.dataset.parentId = conta.id;
+                        
+                        const subValorMensal = (subconta.valor_orcado_ano / 12).toFixed(2);
+                        
+                        subRow.innerHTML = `
+                            <td>&nbsp;&nbsp;↳ ${conta.codigo}</td>
+                            <td>${subconta.nome}</td>
+                            <td class="text-right">R$ ${formatMoney(subValorMensal)}</td>
+                            <td class="text-right">R$ ${formatMoney(subconta.valor_realizado)}</td>
+                            <td class="text-right">
+                                <input type="number" step="0.01" value="${subconta.valor_orcado_ano}" 
+                                       class="form-control" style="width: 150px; display: inline-block;"
+                                       data-subconta-id="${subconta.id}" data-field="valor_orcado">
+                            </td>
+                            <td class="text-right">
+                                <input type="number" step="0.01" placeholder="%" 
+                                       class="form-control" style="width: 100px; display: inline-block;"
+                                       data-subconta-id="${subconta.id}" data-field="variacao">
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" onclick="deleteSubconta(${subconta.id})">🗑️</button>
+                            </td>
+                        `;
+                        
+                        tbody.appendChild(subRow);
+                    });
+                }
+            });
+        }
+
+        function toggleSubcontas(contaId) {
+            const parentRow = document.querySelector(`tr[data-conta-id="${contaId}"]`);
+            const subRows = document.querySelectorAll(`tr[data-parent-id="${contaId}"]`);
+            
+            parentRow.classList.toggle('expanded');
+            subRows.forEach(row => {
+                row.classList.toggle('hidden');
+            });
+        }
+
+        function saveOrcamento() {
+            showLoading();
+            
+            // Coletar dados dos inputs
+            const updates = [];
+            document.querySelectorAll('[data-conta-id]').forEach(input => {
+                if (input.value) {
+                    updates.push({
+                        conta_id: input.dataset.contaId,
+                        field: input.dataset.field,
+                        value: input.value
+                    });
+                }
+            });
+            
+            // Simular salvamento
+            setTimeout(() => {
+                hideLoading();
+                showToast('Orçamento salvo com sucesso!', 'success');
+            }, 1000);
+        }
+
+        // Funcionários
+        function loadFuncionarios() {
+            const tbody = document.getElementById('funcionarios-tbody');
+            tbody.innerHTML = '<tr><td colspan="8" class="empty-state"><div class="empty-state-icon">👥</div><p>Selecione os filtros e clique em Filtrar</p></td></tr>';
+        }
+
+        // Funções
+        function loadFuncoes() {
+            const tbody = document.getElementById('funcoes-tbody');
+            tbody.innerHTML = '';
+            
+            if (appState.funcoesData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><p>Nenhuma função cadastrada</p></td></tr>';
+                return;
+            }
+            
+            appState.funcoesData.forEach(funcao => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${funcao.nome}</td>
+                    <td>${funcao.entidade || '-'}</td>
+                    <td>${funcao.centro_custo || '-'}</td>
+                    <td class="text-right">R$ ${formatMoney(funcao.total_mensal || 0)}</td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="editFuncao(${funcao.id})">✏️</button>
+                        <button class="btn btn-sm btn-secondary" onclick="deleteFuncao(${funcao.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        document.getElementById('form-funcao').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveFuncao();
+        });
+
+        function saveFuncao() {
+            const funcao = {
+                nome: document.getElementById('funcao-nome').value,
+                entidade_id: document.getElementById('funcao-entidade').value,
+                centro_custo_id: document.getElementById('funcao-centro-custo').value
+            };
+            
+            showLoading();
+            
+            setTimeout(() => {
+                appState.funcoesData.push({ ...funcao, id: Date.now() });
+                loadFuncoes();
+                populateFuncaoSelects();
+                document.getElementById('form-funcao').reset();
+                hideLoading();
+                showToast('Função salva com sucesso!', 'success');
+            }, 500);
+        }
+
+        function addBeneficioFuncao() {
+            const list = document.getElementById('beneficios-funcao-list');
+            if (list.querySelector('.empty-state')) {
+                list.innerHTML = '';
+            }
+            
+            const item = document.createElement('div');
+            item.className = 'benefit-item';
+            item.innerHTML = `
+                <select class="form-control verba-select">
+                    <option value="">Selecione uma verba</option>
+                    ${appState.verbasData.filter(v => v.possui_teto).map(v => 
+                        `<option value="${v.id}">${v.codigo} - ${v.nome}</option>`
+                    ).join('')}
+                </select>
+                <input type="number" step="0.01" class="form-control" placeholder="Valor Teto">
+                <input type="text" class="form-control" placeholder="Descrição" maxlength="40">
+                <button type="button" class="btn btn-sm btn-secondary" onclick="this.parentElement.remove()">🗑️</button>
+            `;
+            list.appendChild(item);
+        }
+
+        // Contas Contábeis
+        function loadContas() {
+            const tbody = document.getElementById('contas-tbody');
+            tbody.innerHTML = '';
+            
+            if (appState.contasData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><p>Nenhuma conta cadastrada</p></td></tr>';
+                return;
+            }
+            
+            appState.contasData.forEach(conta => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${conta.codigo}</td>
+                    <td>${conta.nome}</td>
+                    <td>${conta.conta_centralizadora || '-'}</td>
+                    <td>${conta.reajuste_ipca ? '✓' : '-'}</td>
+                    <td>${conta.aceita_subconta ? '✓' : '-'}</td>
+                    <td>${conta.conta_totalizadora_voto ? '✓' : '-'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="editConta(${conta.id})">✏️</button>
+                        <button class="btn btn-sm btn-secondary" onclick="deleteConta(${conta.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        document.getElementById('form-conta').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveConta();
+        });
+
+        function saveConta() {
+            const conta = {
+                nome: document.getElementById('conta-nome').value,
+                codigo: document.getElementById('conta-codigo').value,
+                conta_centralizadora: document.getElementById('conta-centralizadora').value,
+                reajuste_ipca: document.getElementById('conta-reajuste-ipca').checked,
+                aceita_subconta: document.getElementById('conta-aceita-subconta').checked,
+                conta_totalizadora_voto: document.getElementById('conta-totalizadora-voto').checked
+            };
+            
+            showLoading();
+            
+            setTimeout(() => {
+                appState.contasData.push({ ...conta, id: Date.now() });
+                loadContas();
+                document.getElementById('form-conta').reset();
+                hideLoading();
+                showToast('Conta salva com sucesso!', 'success');
+            }, 500);
+        }
+
+        // Centros de Custo
+        function loadCentros() {
+            const tbody = document.getElementById('centros-tbody');
+            tbody.innerHTML = '';
+            
+            if (appState.centrosData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state"><p>Nenhum centro cadastrado</p></td></tr>';
+                return;
+            }
+            
+            appState.centrosData.forEach(centro => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${centro.codigo}</td>
+                    <td>${centro.nome}</td>
+                    <td>${centro.responsavel || '-'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="editCentro(${centro.id})">✏️</button>
+                        <button class="btn btn-sm btn-secondary" onclick="deleteCentro(${centro.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        document.getElementById('form-centro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveCentro();
+        });
+
+        function saveCentro() {
+            const centro = {
+                nome: document.getElementById('centro-nome').value,
+                codigo: document.getElementById('centro-codigo').value,
+                responsavel: document.getElementById('centro-responsavel').value
+            };
+            
+            showLoading();
+            
+            setTimeout(() => {
+                appState.centrosData.push({ ...centro, id: Date.now() });
+                loadCentros();
+                populateCentroSelects();
+                document.getElementById('form-centro').reset();
+                hideLoading();
+                showToast('Centro de custo salvo com sucesso!', 'success');
+            }, 500);
+        }
+
+        // Verbas
+        function loadVerbas() {
+            const tbody = document.getElementById('verbas-tbody');
+            tbody.innerHTML = '';
+            
+            if (appState.verbasData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><p>Nenhuma verba cadastrada</p></td></tr>';
+                return;
+            }
+            
+            appState.verbasData.forEach(verba => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${verba.codigo}</td>
+                    <td>${verba.nome}</td>
+                    <td>${verba.tipo_calculo}</td>
+                    <td>${verba.base_salarial ? '✓' : '-'}</td>
+                    <td>${verba.deducao ? '✓' : '-'}</td>
+                    <td>${verba.possui_teto ? '✓' : '-'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-secondary" onclick="editVerba(${verba.id})">✏️</button>
+                        <button class="btn btn-sm btn-secondary" onclick="deleteVerba(${verba.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        document.getElementById('form-verba').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveVerba();
+        });
+
+        function saveVerba() {
+            const verba = {
+                nome: document.getElementById('verba-nome').value,
+                codigo: document.getElementById('verba-codigo').value,
+                tipo_calculo: document.getElementById('verba-tipo-calculo').value,
+                percentual: document.getElementById('verba-percentual').value || 0,
+                valor: document.getElementById('verba-valor').value || 0,
+                base_salarial: document.getElementById('verba-base-salarial').checked,
+                deducao: document.getElementById('verba-deducao').checked,
+                possui_teto: document.getElementById('verba-possui-teto').checked,
+                usa_codigo_funcionario_subconta: document.getElementById('verba-usa-codigo-funcionario').checked,
+                conta_contabil_aasi: document.getElementById('verba-conta-aasi').value,
+                subconta_aasi: document.getElementById('verba-subconta-aasi').value
+            };
+            
+            showLoading();
+            
+            setTimeout(() => {
+                appState.verbasData.push({ ...verba, id: Date.now() });
+                loadVerbas();
+                populateVerbaSelects();
+                document.getElementById('form-verba').reset();
+                hideLoading();
+                showToast('Verba salva com sucesso!', 'success');
+            }, 500);
+        }
+
+        function toggleSubcontaAASI() {
+            const checkbox = document.getElementById('verba-usa-codigo-funcionario');
+            const subcontaInput = document.getElementById('verba-subconta-aasi');
+            subcontaInput.disabled = checkbox.checked;
+            if (checkbox.checked) {
+                subcontaInput.value = '';
+            }
+        }
+
+        // Cadastro de Funcionário
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('funcionario-preview').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addBeneficioFuncionario() {
+            const list = document.getElementById('beneficios-funcionario-list');
+            if (list.querySelector('.empty-state')) {
+                list.innerHTML = '';
+            }
+            
+            const item = document.createElement('div');
+            item.className = 'benefit-item';
+            item.innerHTML = `
+                <select class="form-control verba-select">
+                    <option value="">Selecione uma verba</option>
+                    ${appState.verbasData.map(v => 
+                        `<option value="${v.id}">${v.codigo} - ${v.nome}</option>`
+                    ).join('')}
+                </select>
+                <input type="number" step="0.01" class="form-control benefit-valor" placeholder="Valor" onchange="calculateTotals()">
+                <input type="text" class="form-control" placeholder="Descrição" maxlength="40">
+                <button type="button" class="btn btn-sm btn-secondary" onclick="this.parentElement.remove(); calculateTotals();">🗑️</button>
+            `;
+            list.appendChild(item);
+        }
+
+        function calculateTotals() {
+            let totalMensal = 0;
+            document.querySelectorAll('.benefit-valor').forEach(input => {
+                totalMensal += parseFloat(input.value) || 0;
+            });
+            
+            document.getElementById('func-total-mensal').textContent = `R$ ${formatMoney(totalMensal)}`;
+            document.getElementById('func-total-anual').textContent = `R$ ${formatMoney(totalMensal * 12)}`;
+        }
+
+        function importBeneficiosFuncao() {
+            const funcaoId = document.getElementById('func-funcao').value;
+            if (!funcaoId) {
+                showToast('Selecione uma função primeiro', 'error');
+                return;
+            }
+            
+            // Simular importação de benefícios da função
+            showToast('Benefícios importados da função', 'success');
+        }
+
+        function copiarFuncionario() {
+            showToast('Funcionalidade de copiar funcionário em desenvolvimento', 'info');
+        }
+
+        document.getElementById('form-funcionario').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveFuncionario();
+        });
+
+        function saveFuncionario() {
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast('Funcionário salvo com sucesso!', 'success');
+                document.getElementById('form-funcionario').reset();
+            }, 1000);
+        }
+
+        // Resumo Orçamento
+        function loadResumoOrcamento() {
+            showLoading();
+            
+            setTimeout(() => {
+                const tbody = document.getElementById('resumo-orcamento-tbody');
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><p>Selecione os filtros e clique em Filtrar para visualizar o resumo</p></td></tr>';
+                hideLoading();
+            }, 500);
+        }
+
+        function saveResumoOrcamento() {
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast('Resumo salvo com sucesso!', 'success');
+            }, 1000);
+        }
+
+        // Resumo para Voto
+        function loadResumoVoto() {
+            showLoading();
+            
+            setTimeout(() => {
+                const tbody = document.getElementById('resumo-voto-tbody');
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state"><p>Nenhuma conta totalizadora cadastrada</p></td></tr>';
+                hideLoading();
+            }, 500);
+        }
+
+        // Parâmetros
+        document.getElementById('form-parametros').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveParametros();
+        });
+
+        function saveParametros() {
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast('Parâmetros salvos com sucesso!', 'success');
+            }, 1000);
+        }
+
+        // Importar/Exportar
+        function importarDados() {
+            const fileInput = document.getElementById('import-file');
+            if (!fileInput.files.length) {
+                showToast('Selecione um arquivo para importar', 'error');
+                return;
+            }
+            
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast('Dados importados com sucesso!', 'success');
+            }, 2000);
+        }
+
+        function exportarRelatorio(formato) {
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast(`Relatório exportado em ${formato.toUpperCase()}!`, 'success');
+            }, 1500);
+        }
+
+        // Funções auxiliares
+        function addContaManual() {
+            showToast('Funcionalidade de adicionar conta manual em desenvolvimento', 'info');
+        }
+
+        function exportPDF(page) {
+            showLoading();
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast('PDF exportado com sucesso!', 'success');
+            }, 1500);
+        }
+
+        function editConta(id) {
+            showToast(`Editando conta ${id}`, 'info');
+        }
+
+        function deleteConta(id) {
+            if (confirm('Tem certeza que deseja excluir esta conta?')) {
+                showToast('Conta excluída', 'success');
+            }
+        }
+
+        function deleteSubconta(id) {
+            if (confirm('Tem certeza que deseja excluir esta subconta?')) {
+                showToast('Subconta excluída', 'success');
+            }
+        }
+
+        function editFuncao(id) {
+            showToast(`Editando função ${id}`, 'info');
+        }
+
+        function deleteFuncao(id) {
+            if (confirm('Tem certeza que deseja excluir esta função?')) {
+                appState.funcoesData = appState.funcoesData.filter(f => f.id !== id);
+                loadFuncoes();
+                showToast('Função excluída', 'success');
+            }
+        }
+
+        function editCentro(id) {
+            showToast(`Editando centro ${id}`, 'info');
+        }
+
+        function deleteCentro(id) {
+            if (confirm('Tem certeza que deseja excluir este centro?')) {
+                appState.centrosData = appState.centrosData.filter(c => c.id !== id);
+                loadCentros();
+                showToast('Centro excluído', 'success');
+            }
+        }
+
+        function editVerba(id) {
+            showToast(`Editando verba ${id}`, 'info');
+        }
+
+        function deleteVerba(id) {
+            if (confirm('Tem certeza que deseja excluir esta verba?')) {
+                appState.verbasData = appState.verbasData.filter(v => v.id !== id);
+                loadVerbas();
+                showToast('Verba excluída', 'success');
+            }
+        }
+
+        function formatMoney(value) {
+            return parseFloat(value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        function showLoading() {
+            document.getElementById('loading').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
